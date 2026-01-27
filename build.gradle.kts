@@ -55,13 +55,15 @@ tasks {
         targetCompatibility = "17"
     }
 
-    signPlugin {
-        certificateChainFile = file(providers.environmentVariable("JETBRAINS_MARKETPLACE_CERTIFICATE_CHAIN"))
-        privateKeyFile = file(providers.environmentVariable("JETBRAINS_MARKETPLACE_PRIVATE_KEY"))
-        password.set(providers.environmentVariable("JETBRAINS_MARKETPLACE_PRIVATE_KEY_PASSWORD"))
-    }
+    if(providers.environmentVariable("JETBRAINS_MARKETPLACE_CERTIFICATE_CHAIN").isPresent) {
+        signPlugin {
+            certificateChainFile = file(providers.environmentVariable("JETBRAINS_MARKETPLACE_CERTIFICATE_CHAIN"))
+            privateKeyFile = file(providers.environmentVariable("JETBRAINS_MARKETPLACE_PRIVATE_KEY"))
+            password.set(providers.environmentVariable("JETBRAINS_MARKETPLACE_PRIVATE_KEY_PASSWORD"))
+        }
 
-    publishPlugin {
-        token.set(providers.environmentVariable("JETBRAINS_MARKETPLACE_PUBLISH_TOKEN"))
+        publishPlugin {
+            token.set(providers.environmentVariable("JETBRAINS_MARKETPLACE_PUBLISH_TOKEN"))
+        }
     }
 }

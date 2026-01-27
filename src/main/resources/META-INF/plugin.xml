@@ -6,8 +6,8 @@
     <description><![CDATA[
     Support for CodeDoc:
     <ul>
-    <li>Copy a reference to the current class or method JavaDoc as a link in the jdoc:// format to the clipboard.</li>
-    <li>In Codedoc markdown files, enables folding of jdoc links</li>
+    <li>Copy a reference to the current class or method Javadoc as a link in the jdoc:// format to the clipboard.</li>
+    <li>In CodeDoc markdown files, enables folding of jdoc links</li>
     </ul>
   ]]></description>
     <depends>com.intellij.modules.platform</depends>

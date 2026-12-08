@@ -1,0 +1,38 @@
+{
+  parserClass="com.grit.ideaplugins.cds.lang.parser.JDocParser"
+  extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
+
+  psiClassPrefix="JDoc"
+  psiImplClassPrefix="JDocImpl"
+  psiPackage="com.grit.ideaplugins.cds.lang.psi"
+  psiImplPackage="com.grit.ideaplugins.cds.lang.psi.impl"
+
+  elementTypeHolderClass="com.grit.ideaplugins.cds.lang.psi.JDocTypes"
+  elementTypeClass="com.grit.ideaplugins.cds.lang.psi.JDocElementType"
+  tokenTypeClass="com.grit.ideaplugins.cds.lang.psi.JDocTokenType"
+
+  tokens=[
+    SCHEME='jdoc://'
+    LT='<'
+    GT='>'
+    LBRACKET='['
+    RBRACKET=']'
+    SLASH='/'
+    HASH='#'
+    LPAREN='('
+    RPAREN=')'
+    COMMA=','
+    DOT='.'
+    TILDE='~'
+    WILDCARD='...'
+  ]
+}
+
+jdocFile ::= link_item*
+link_item ::= [LT] SCHEME module_spec SLASH class_spec [HASH member_spec] [GT]
+module_spec ::= LBRACKET (WILDCARD | module_coord) RBRACKET | WILDCARD | IDENTIFIER
+module_coord ::= (IDENTIFIER | DOT | TILDE | LBRACKET TILDE? IDENTIFIER RBRACKET)+
+class_spec ::= IDENTIFIER (DOT IDENTIFIER)*
+member_spec ::= IDENTIFIER [param_list]
+param_list ::= LPAREN [param_type (COMMA param_type)*] RPAREN
+param_type ::= IDENTIFIER (DOT IDENTIFIER)* (LBRACKET RBRACKET)*

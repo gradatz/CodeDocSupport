@@ -28,6 +28,15 @@
     </actions>
 
     <extensions defaultExtensionNs="com.intellij">
+      <fileType
+              name="JDoc"
+              implementationClass="com.grit.ideaplugins.cds.lang.JDocFileType"
+              fieldName="INSTANCE"
+              language="JDoc"
+              extensions="jdoc"/>
+      <lang.parserDefinition
+              language="JDoc"
+              implementationClass="com.grit.ideaplugins.cds.lang.JDocParserDefinition"/>
       <lang.foldingBuilder language="Markdown" implementationClass="com.grit.ideaplugins.cds.JDocLinkFoldingBuilder"/>
     </extensions>
     <extensions defaultExtensionNs="org.jetbrains.kotlin">

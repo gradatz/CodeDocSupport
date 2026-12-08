@@ -1,9 +1,11 @@
+import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("java")
     id("org.jetbrains.kotlin.jvm") version "2.2.10"
     id("org.jetbrains.intellij.platform") version "2.14.0"
+    id("org.jetbrains.grammarkit") version "2022.3.2.2"
 }
 
 group = "com.grit.ideaplugins"
@@ -19,9 +21,10 @@ repositories {
 // Configure Gradle IntelliJ Plugin
 // Read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     intellijPlatform {
         create("IC", "2023.3")
-        testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform)
+        testFramework(TestFrameworkType.Bundled)
         bundledPlugin("com.intellij.java")
         bundledPlugin("org.jetbrains.kotlin")
         bundledPlugin("org.intellij.plugins.markdown")
@@ -47,7 +50,31 @@ kotlin {
     }
 }
 
+sourceSets {
+    main {
+        java.srcDirs("src/main/gen")
+    }
+}
+
 tasks {
+    generateParser {
+        sourceFile.set(file("src/main/grammars/JDoc.bnf"))
+        targetRootOutputDir.set(file("src/main/gen"))
+        pathToParser.set("/com/grit/ideaplugins/cds/lang/parser/JDocParser.java")
+        pathToPsiRoot.set("/com/grit/ideaplugins/cds/lang/psi")
+        purgeOldFiles.set(true)
+    }
+
+    generateLexer {
+        sourceFile.set(file("src/main/grammars/JDoc.flex"))
+        targetOutputDir.set(file("src/main/gen/com/grit/ideaplugins/cds/lang/lexer"))
+        purgeOldFiles.set(true)
+    }
+
+    named("compileKotlin") {
+        dependsOn(generateParser, generateLexer)
+    }
+
     // Set the JVM compatibility versions
     withType<JavaCompile> {
         sourceCompatibility = "17"

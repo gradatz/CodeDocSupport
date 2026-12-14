@@ -37,12 +37,16 @@
         <lang.parserDefinition
                 language="JDoc"
                 implementationClass="com.grit.ideaplugins.cds.lang.JDocParserDefinition"/>
-        <lang.foldingBuilder language="Markdown" implementationClass="com.grit.ideaplugins.cds.JDocLinkFoldingBuilder"/>
+        <lang.foldingBuilder
+                language="Markdown"
+                implementationClass="com.grit.ideaplugins.cds.JDocLinkFoldingBuilder"/>
 
         <!-- JDocLink syntax highlighting + navigation in Markdown -->
-        <annotator language="Markdown"
-                   implementationClass="com.grit.ideaplugins.cds.jdoclink.JDocLinkAnnotator"/>
-        <psi.referenceContributor language="Markdown"
-                                  implementation="com.grit.ideaplugins.cds.jdoclink.JDocLinkReferenceContributor"/>
+        <annotator
+                language="Markdown"
+                implementationClass="com.grit.ideaplugins.cds.jdoclink.JDocLinkAnnotator"/>
+        <psi.referenceContributor
+                language="Markdown"
+                implementation="com.grit.ideaplugins.cds.jdoclink.JDocLinkReferenceContributor"/>
     </extensions>
 </idea-plugin>

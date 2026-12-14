@@ -9,7 +9,9 @@ import com.intellij.lang.annotation.HighlightSeverity
 import com.intellij.openapi.editor.DefaultLanguageHighlighterColors
 import com.intellij.openapi.util.TextRange
 import com.intellij.psi.PsiElement
+import org.intellij.plugins.markdown.lang.psi.impl.MarkdownAutoLink
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownParagraph
+import org.intellij.plugins.markdown.lang.psi.impl.MarkdownWrappedAutoLink
 
 private val JDOC_PATTERN = Regex("<jdoc://[^>]+>")
 
@@ -17,7 +19,9 @@ private val JDOC_PATTERN = Regex("<jdoc://[^>]+>")
 class JDocLinkAnnotator : Annotator {
 
     override fun annotate(element: PsiElement, holder: AnnotationHolder) {
-        if (element !is MarkdownParagraph) return
+        if (element !is MarkdownWrappedAutoLink) return
+
+        // todo rewrite mit parser, nicht gefundene Klasse als Error rot einfärben
 
         val paragraphStart = element.textRange.startOffset
         val text = element.text

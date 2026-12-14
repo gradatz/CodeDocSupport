@@ -31,10 +31,11 @@
 
 jdocFile ::= link_item*
 link_item ::= [LT] SCHEME (module_spec SLASH)? class_spec [HASH member_spec] [GT]
-module_spec ::= module_group COLON (parent_artifact COLON)? IDENTIFIER
+module_spec ::= module_group SLASH (parent_artifact SLASH)? IDENTIFIER
 module_group ::= (IDENTIFIER) (DOT IDENTIFIER)*
-parent_artifact ::= (TILDE IDENTIFIER)
+parent_artifact ::= (IDENTIFIER)
 class_spec ::= IDENTIFIER (DOT IDENTIFIER)*
-member_spec ::= IDENTIFIER [param_list]
+member_spec ::= member_name [param_list]
+member_name ::= IDENTIFIER
 param_list ::= LPAREN [param_type (COMMA param_type)*] RPAREN
-param_type ::= IDENTIFIER (DOT IDENTIFIER)* (LBRACKET RBRACKET)*
+param_type ::= IDENTIFIER (DOT IDENTIFIER)* ((LBRACKET RBRACKET) | WILDCARD)*

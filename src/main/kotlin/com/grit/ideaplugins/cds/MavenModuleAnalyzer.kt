@@ -49,8 +49,7 @@ internal class MavenModuleAnalyzer {
             val parentArtifactId = textOf(it.findFirstSubTag("parent")?.findFirstSubTag("artifactId"))
 
             if (artifactId == null) return ""
-            if (groupId != null) return "[${groupId}.${artifactId}]"
-            return "[${parentGroupId}[~${parentArtifactId}].${artifactId}]"
+            return if (groupId != null) "${groupId}/${artifactId}" else "${parentGroupId}/${parentArtifactId}/${artifactId}"
         }
     }
 

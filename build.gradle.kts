@@ -52,14 +52,14 @@ kotlin {
 
 sourceSets {
     main {
-        java.srcDirs("src/main/gen")
+        java.srcDirs("build/main/gen")
     }
 }
 
 tasks {
     generateParser {
         sourceFile.set(file("src/main/grammars/JDoc.bnf"))
-        targetRootOutputDir.set(file("src/main/gen"))
+        targetRootOutputDir.set(file("build/main/gen"))
         pathToParser.set("/com/grit/ideaplugins/cds/lang/parser/JDocParser.java")
         pathToPsiRoot.set("/com/grit/ideaplugins/cds/lang/psi")
         purgeOldFiles.set(true)
@@ -67,7 +67,7 @@ tasks {
 
     generateLexer {
         sourceFile.set(file("src/main/grammars/JDoc.flex"))
-        targetOutputDir.set(file("src/main/gen/com/grit/ideaplugins/cds/lang/lexer"))
+        targetOutputDir.set(file("build/main/gen/com/grit/ideaplugins/cds/lang/lexer"))
         purgeOldFiles.set(true)
     }
 

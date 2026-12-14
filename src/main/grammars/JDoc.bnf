@@ -23,15 +23,17 @@
     RPAREN=')'
     COMMA=','
     DOT='.'
+    COLON=':'
     TILDE='~'
     WILDCARD='...'
   ]
 }
 
 jdocFile ::= link_item*
-link_item ::= [LT] SCHEME module_spec SLASH class_spec [HASH member_spec] [GT]
-module_spec ::= LBRACKET (WILDCARD | module_coord) RBRACKET | WILDCARD | IDENTIFIER
-module_coord ::= (IDENTIFIER | DOT | TILDE | LBRACKET TILDE? IDENTIFIER RBRACKET)+
+link_item ::= [LT] SCHEME (module_spec SLASH)? class_spec [HASH member_spec] [GT]
+module_spec ::= module_group COLON (parent_artifact COLON)? IDENTIFIER
+module_group ::= (IDENTIFIER) (DOT IDENTIFIER)*
+parent_artifact ::= (TILDE IDENTIFIER)
 class_spec ::= IDENTIFIER (DOT IDENTIFIER)*
 member_spec ::= IDENTIFIER [param_list]
 param_list ::= LPAREN [param_type (COMMA param_type)*] RPAREN

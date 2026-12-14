@@ -7,7 +7,7 @@
     Support for CodeDoc:
     <ul>
     <li>Copy a reference to the current class or method Javadoc as a link in the jdoc:// format to the clipboard.</li>
-    <li>In CodeDoc markdown files, enables folding of jdoc links</li>
+    <li>In CodeDoc Markdown files, enables folding of jdoc links</li>
     </ul>
   ]]></description>
     <depends>com.intellij.modules.platform</depends>
@@ -28,19 +28,21 @@
     </actions>
 
     <extensions defaultExtensionNs="com.intellij">
-      <fileType
-              name="JDoc"
-              implementationClass="com.grit.ideaplugins.cds.lang.JDocFileType"
-              fieldName="INSTANCE"
-              language="JDoc"
-              extensions="jdoc"/>
-      <lang.parserDefinition
-              language="JDoc"
-              implementationClass="com.grit.ideaplugins.cds.lang.JDocParserDefinition"/>
-      <lang.foldingBuilder language="Markdown" implementationClass="com.grit.ideaplugins.cds.JDocLinkFoldingBuilder"/>
+        <fileType
+                name="JDoc"
+                implementationClass="com.grit.ideaplugins.cds.lang.JDocFileType"
+                fieldName="INSTANCE"
+                language="JDoc"
+                extensions="jdoc"/>
+        <lang.parserDefinition
+                language="JDoc"
+                implementationClass="com.grit.ideaplugins.cds.lang.JDocParserDefinition"/>
+        <lang.foldingBuilder language="Markdown" implementationClass="com.grit.ideaplugins.cds.JDocLinkFoldingBuilder"/>
 
-      <!-- JDocLink syntax highlighting + navigation in Markdown -->
-      <annotator language="Markdown"
-                 implementationClass="com.grit.ideaplugins.cds.jdoclink.JDocLinkAnnotator"/>
+        <!-- JDocLink syntax highlighting + navigation in Markdown -->
+        <annotator language="Markdown"
+                   implementationClass="com.grit.ideaplugins.cds.jdoclink.JDocLinkAnnotator"/>
+        <psi.referenceContributor language="Markdown"
+                                  implementation="com.grit.ideaplugins.cds.jdoclink.JDocLinkReferenceContributor"/>
     </extensions>
 </idea-plugin>

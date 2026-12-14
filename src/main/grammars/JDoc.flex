@@ -35,6 +35,7 @@ IDENTIFIER=([:jletter:] | [:digit:]) ([:jletterdigit:] | "-" | "$" | "_")*
   ")"                         { return JDocTypes.RPAREN; }
   ","                         { return JDocTypes.COMMA; }
   "."                         { return JDocTypes.DOT; }
+  ":"                         { return JDocTypes.COLON; }
   "~"                         { return JDocTypes.TILDE; }
 
   {IDENTIFIER}                { return JDocTypes.IDENTIFIER; }

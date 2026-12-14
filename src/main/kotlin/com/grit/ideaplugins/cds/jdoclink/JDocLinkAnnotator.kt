@@ -2,6 +2,7 @@ package com.grit.ideaplugins.cds.jdoclink
 
 import com.grit.ideaplugins.cds.lang.lexer.JDocLexerAdapter
 import com.grit.ideaplugins.cds.lang.psi.JDocTypes
+import com.grit.ideaplugins.cds.lang.psi.JDocTypes.*
 import com.intellij.lang.annotation.AnnotationHolder
 import com.intellij.lang.annotation.Annotator
 import com.intellij.lang.annotation.HighlightSeverity
@@ -30,13 +31,12 @@ class JDocLinkAnnotator : Annotator {
             while (lexer.tokenType != null) {
                 val type = lexer.tokenType
                 val attr = when (type) {
-                    JDocTypes.SCHEME -> DefaultLanguageHighlighterColors.KEYWORD
-                    JDocTypes.LT, JDocTypes.GT, JDocTypes.SLASH, JDocTypes.HASH ->
-                        DefaultLanguageHighlighterColors.OPERATION_SIGN
-                    JDocTypes.LPAREN, JDocTypes.RPAREN -> DefaultLanguageHighlighterColors.PARENTHESES
-                    JDocTypes.LBRACKET, JDocTypes.RBRACKET -> DefaultLanguageHighlighterColors.BRACKETS
-                    JDocTypes.COMMA -> DefaultLanguageHighlighterColors.COMMA
-                    JDocTypes.IDENTIFIER, JDocTypes.DOT, JDocTypes.TILDE, JDocTypes.WILDCARD -> when (section) {
+                    SCHEME -> DefaultLanguageHighlighterColors.KEYWORD
+                    LT, GT, SLASH, HASH -> DefaultLanguageHighlighterColors.OPERATION_SIGN
+                    LPAREN, RPAREN -> DefaultLanguageHighlighterColors.PARENTHESES
+                    LBRACKET, RBRACKET -> DefaultLanguageHighlighterColors.BRACKETS
+                    COMMA -> DefaultLanguageHighlighterColors.COMMA
+                    IDENTIFIER, DOT, TILDE, WILDCARD -> when (section) {
                         Section.MODULE -> DefaultLanguageHighlighterColors.CONSTANT
                         Section.CLASS -> DefaultLanguageHighlighterColors.CLASS_NAME
                         Section.MEMBER -> DefaultLanguageHighlighterColors.INSTANCE_METHOD
@@ -52,11 +52,11 @@ class JDocLinkAnnotator : Annotator {
                         .create()
                 }
                 when (type) {
-                    JDocTypes.SCHEME -> section = Section.MODULE
-                    JDocTypes.SLASH -> if (section == Section.MODULE) section = Section.CLASS
-                    JDocTypes.HASH -> section = Section.MEMBER
-                    JDocTypes.LPAREN -> section = Section.PARAMETER
-                    JDocTypes.RPAREN -> section = Section.MEMBER
+                    SCHEME -> section = Section.MODULE
+                    SLASH -> if (section == Section.MODULE) section = Section.CLASS
+                    HASH -> section = Section.MEMBER
+                    LPAREN -> section = Section.PARAMETER
+                    RPAREN -> section = Section.MEMBER
                 }
                 lexer.advance()
             }

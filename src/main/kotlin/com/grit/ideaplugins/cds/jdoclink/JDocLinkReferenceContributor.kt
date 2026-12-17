@@ -100,7 +100,9 @@ class JDocClassReference(
     range: TextRange
 ) : PsiReferenceBase<PsiElement>(element, range, false) {
 
-    override fun resolve(): PsiElement? = resolveClass(moduleSpec = moduleSpec, classSpec = classSpec)
+    override fun resolve(): PsiElement? = findClasses(moduleSpec, classSpec).singleOrNull()
+
+    fun isUnresolved(): Boolean = findClasses(moduleSpec, classSpec).isEmpty()
 
     /** Called when the Java class is renamed — preserves the package prefix. */
     override fun handleElementRename(newElementName: String): PsiElement {
@@ -134,22 +136,31 @@ class JDocMemberReference(
     range: TextRange,
 ) : PsiReferenceBase<PsiElement>(element, range, false) {
 
-    override fun resolve(): PsiElement? {
-        val clazz = resolveClass(moduleSpec, classSpec) ?: return null
+    override fun resolve(): PsiElement? = findMembers().singleOrNull()
+
+    fun isUnresolved(): Boolean {
+        val classes = findClasses(moduleSpec, classSpec)
+        return classes.isNotEmpty() && classes.all { findMembers(it).isEmpty() }
+    }
+
+    private fun findMembers(): List<PsiElement> {
+        val clazz = findClasses(moduleSpec, classSpec).singleOrNull() ?: return emptyList()
+        return findMembers(clazz)
+    }
+
+    private fun findMembers(clazz: PsiClass): List<PsiElement> {
         val memberName = memberSpec.memberName.text
         val methods = clazz.findMethodsByName(memberName, true)
 
         // ref to a field or to a method without given params
         if (memberSpec.paramList == null) {
-            val targets =
-                methods.toList() + listOfNotNull(clazz.findFieldByName(memberName, true))
-            return targets.singleOrNull()
+            return methods.toList() + listOfNotNull(clazz.findFieldByName(memberName, true))
         }
 
         // ref to a method: find matching method
         val params = memberSpec.paramList?.paramTypeList?.map { it.text } ?: emptyList()
 
-        return methods.singleOrNull { candidate ->
+        return methods.filter { candidate ->
             val candidateParams = candidate.parameterList.parameters
             candidateParams.size == params.size && candidateParams.indices.all { i ->
                 TypeConversionUtil.erasure(candidateParams[i].type).canonicalText == params[i]
@@ -176,7 +187,7 @@ private fun replaceRangeText(ref: PsiReferenceBase<*>, newText: String) {
 }
 
 
-private fun resolveClass(moduleSpec: JDocModuleSpec?, classSpec: JDocClassSpec): PsiClass? {
+private fun findClasses(moduleSpec: JDocModuleSpec?, classSpec: JDocClassSpec): List<PsiClass> {
     val className = classSpec.text
     val project = classSpec.project
     val scope = GlobalSearchScope.allScope(project)
@@ -187,11 +198,10 @@ private fun resolveClass(moduleSpec: JDocModuleSpec?, classSpec: JDocClassSpec):
         PsiShortNamesCache.getInstance(project).getClassesByName(className, scope).toList()
 
 
-    val matches = if (moduleSpec == null) candidates else {
+    return if (moduleSpec == null) candidates else {
         val moduleId = moduleSpec.text
         val analyzer = MavenModuleAnalyzer()
         candidates.filter { analyzer.findMavenModulePath(it) == moduleId }
     }
-    return matches.singleOrNull()
 }
 

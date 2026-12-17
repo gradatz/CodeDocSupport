@@ -25,6 +25,7 @@ dependencies {
     intellijPlatform {
         intellijIdea("2026.2")
         testFramework(TestFrameworkType.Bundled)
+        testFramework(TestFrameworkType.Platform)
         bundledPlugin("com.intellij.java")
         bundledPlugin("org.jetbrains.kotlin")
         bundledPlugin("org.intellij.plugins.markdown")

@@ -27,6 +27,8 @@ To insert a Javadoc link into the markdown documentation of your project:
 Since the `jdoc://` links can become very long, the plugin will fold them by default into a much more compact text.
 As always within JetBrains IDEs, you can unfold/fold again by pressing `Ctrl-<Keypad Plus>` or  `Ctrl-<Keypad Minus>` keys.
 
+Unresolved classes and members in `jdoc://` links are highlighted as errors.
+
 ## Limitations
 
 Classes which belong to another module than the markdown where you want to put the reference, need to be declared as dependency in the project's
@@ -38,6 +40,5 @@ Only classes which are part of the production code source can be referenced (tha
 
 Planned features include:
 
-* Highlight invalid jdoc-links as errors
 * Support java rename-refactorings and changes in method signature (i.e. rename/change the jdoc-link as well)
 

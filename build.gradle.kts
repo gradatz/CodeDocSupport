@@ -3,13 +3,13 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("java")
-    id("org.jetbrains.kotlin.jvm") version "2.2.10"
+    id("org.jetbrains.kotlin.jvm") version "2.5.0"
     id("org.jetbrains.intellij.platform") version "2.20.1"
-    id("org.jetbrains.grammarkit") version "2022.3.2.2"
+    id("org.jetbrains.intellij.platform.grammarkit") version "2.20.1"
 }
 
 group = "com.grit.ideaplugins"
-version = "2.0.4"
+version = "2.1.0"
 
 repositories {
     mavenCentral()
@@ -23,7 +23,7 @@ repositories {
 dependencies {
     testImplementation("junit:junit:4.13.2")
     intellijPlatform {
-        create("IC", "2023.3")
+        intellijIdea("2026.2")
         testFramework(TestFrameworkType.Bundled)
         bundledPlugin("com.intellij.java")
         bundledPlugin("org.jetbrains.kotlin")
@@ -45,8 +45,9 @@ intellijPlatform {
 }
 
 kotlin {
+    jvmToolchain(25)
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
+        jvmTarget.set(JvmTarget.JVM_25)
     }
 }
 
@@ -77,8 +78,8 @@ tasks {
 
     // Set the JVM compatibility versions
     withType<JavaCompile> {
-        sourceCompatibility = "17"
-        targetCompatibility = "17"
+        sourceCompatibility = "25"
+        targetCompatibility = "25"
     }
 
     if(providers.environmentVariable("JETBRAINS_MARKETPLACE_CERTIFICATE_CHAIN").isPresent) {

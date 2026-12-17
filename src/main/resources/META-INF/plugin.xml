@@ -48,5 +48,6 @@
         <psi.referenceContributor
                 language="Markdown"
                 implementation="com.grit.ideaplugins.cds.jdoclink.JDocLinkReferenceContributor"/>
+        <referencesSearch implementation="com.grit.ideaplugins.cds.jdoclink.JDocMemberReferencesSearch"/>
     </extensions>
 </idea-plugin>

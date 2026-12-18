@@ -7,15 +7,16 @@ import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.project.Project
 import com.intellij.psi.PsiClass
 import com.intellij.psi.PsiElement
+import com.intellij.psi.PsiField
 import com.intellij.psi.PsiJavaFile
 import com.intellij.psi.PsiMethod
 import com.intellij.psi.util.PsiTreeUtil
+import com.intellij.psi.util.TypeConversionUtil
+
+/** Will be used for showing a shorter preview of the link in the "Edit -> Copy Path/Reference" popup menu ONLY */
+private val SHORT_NAME: DataKey<Boolean> = DataKey.create("JDocLinkProvider.shortName")
 
 class JDocLinkProvider : DumbAwareCopyPathProvider() {
-
-    companion object {
-      @JvmField val SHORT_NAME: DataKey<Boolean> = DataKey.create<Boolean>("JDocLinkProvider.shortName")
-    }
 
 
     private val mavenModuleAnalyzer = MavenModuleAnalyzer()
@@ -61,8 +62,14 @@ class JDocLinkProvider : DumbAwareCopyPathProvider() {
             is PsiJavaFile -> element.classes.mapNotNull { if (shortName) it.name  else it.qualifiedName }
             is PsiClass -> className(element, shortName)?.let { listOf(it) }
             is PsiMethod -> listOf(methodSignature(element, shortName))
+            is PsiField -> listOf(fieldSignature(element, shortName))
             else -> determineName(PsiTreeUtil.getParentOfType(element, PsiMethod::class.java), shortName)
         }
+    }
+
+    private fun fieldSignature(e: PsiField, shortName: Boolean): String {
+        val clzName = className(PsiTreeUtil.getParentOfType(e, PsiClass::class.java)!!, shortName)
+        return "$clzName#${e.name}"
     }
 
     /** Method signature including a full list of all parameters. Types of typed parameters are removed. */
@@ -77,7 +84,7 @@ class JDocLinkProvider : DumbAwareCopyPathProvider() {
             val pl = m.parameterList
 
             for (i in 0 until pl.parametersCount) {
-                params.add(cutTypeParameters(pl.getParameter(i)!!.type.canonicalText))
+                params.add(TypeConversionUtil.erasure(pl.getParameter(i)!!.type).canonicalText)
             }
 
             "${clzName}#${methodName}(${params.joinToString(",")})"
@@ -86,9 +93,4 @@ class JDocLinkProvider : DumbAwareCopyPathProvider() {
 
     private fun className(element: PsiClass, shortName: Boolean): String? = if (shortName) element.name  else element.qualifiedName
 
-    private fun cutTypeParameters(canonicalText: String): String {
-        val start = canonicalText.indexOf('<')
-        val end = canonicalText.indexOf('>')
-        return if (start in 0..end) canonicalText.removeRange(start, end+1) else canonicalText
-    }
 }

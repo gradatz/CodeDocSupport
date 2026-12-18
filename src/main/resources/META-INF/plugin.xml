@@ -40,6 +40,14 @@
         <lang.foldingBuilder
                 language="Markdown"
                 implementationClass="com.grit.ideaplugins.jdoclink.JDocLinkFoldingBuilder"/>
+        <localInspection
+                language="Markdown"
+                shortName="LegacyLinkInspection"
+                displayName="Legacy JDoc links"
+                groupName="Markdown"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.grit.ideaplugins.jdoclink.LegacyLinkInspection"/>
 
         <!-- JDocLink syntax highlighting + navigation in Markdown -->
         <annotator

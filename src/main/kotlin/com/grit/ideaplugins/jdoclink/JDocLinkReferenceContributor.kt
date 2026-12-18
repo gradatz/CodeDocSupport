@@ -30,6 +30,9 @@ class JDocLinkReferenceContributor : PsiReferenceContributor() {
     }
 }
 
+
+// ---------------------------------------------------------------------------
+
 private class JDocLinkReferenceProvider : PsiReferenceProvider() {
 
     /** @param element the MarkdownAutoLink element */
@@ -46,7 +49,7 @@ private class JDocLinkReferenceProvider : PsiReferenceProvider() {
         // make sure we are not inside a fraction of the full link:
         if (!element.text.startsWith("jdoc://")) return PsiReference.EMPTY_ARRAY
 
-        return processLinkText(wrapper, element).toTypedArray()
+        return (processLinkText(wrapper, element) + SuppressWebLinkReference(element)).toTypedArray()
     }
 
     private fun processLinkText(wrapper: PsiElement, element: PsiElement): List<PsiReference> {
@@ -86,6 +89,18 @@ private class JDocLinkReferenceProvider : PsiReferenceProvider() {
 
 // ---------------------------------------------------------------------------
 
+/** Pseudo reference to suppress the "open link in browser" ctrl-click action */
+private class SuppressWebLinkReference(element: PsiElement) :
+    PsiReferenceBase<PsiElement>(element, TextRange(0, element.textLength), true) {
+    override fun resolve(): PsiElement? = null
+    override fun handleElementRename(newElementName: String): PsiElement = element
+    override fun bindToElement(element: PsiElement): PsiElement = this.element
+    override fun getVariants(): Array<Any> = emptyArray()
+}
+
+
+// ---------------------------------------------------------------------------
+
 /** Reference to the Java class named in a jdoc link. Supports rename and move refactoring. */
 class JDocClassReference(
     element: PsiElement,
@@ -100,10 +115,7 @@ class JDocClassReference(
 
     /** Called when the Java class is renamed — preserves the package prefix. */
     override fun handleElementRename(newElementName: String): PsiElement {
-        val className = classSpec.text
-        val lastDot = className.lastIndexOf('.')
-        val newQualifiedName = if (lastDot >= 0) "${className.substring(0, lastDot + 1)}$newElementName" else newElementName
-        replaceRangeText(this, newQualifiedName)
+        replaceRangeText(this, newElementName)
         return element
     }
 
@@ -111,7 +123,8 @@ class JDocClassReference(
     override fun bindToElement(target: PsiElement): PsiElement {
         if (target is PsiClass) {
             val newName = target.qualifiedName ?: return element
-            replaceRangeText(this, newName)
+            val prefixLength = classSpec.text.length - rangeInElement.length
+            replaceRangeText(this, newName, TextRange(rangeInElement.startOffset - prefixLength, rangeInElement.endOffset))
         }
         return element
     }
@@ -171,8 +184,8 @@ class JDocMemberReference(
 
 }
 
-private fun replaceRangeText(ref: PsiReferenceBase<*>, newText: String) {
-    val absoluteRange = ref.rangeInElement.shiftRight(ref.element.textRange.startOffset)
+private fun replaceRangeText(ref: PsiReferenceBase<*>, newText: String, range: TextRange = ref.rangeInElement) {
+    val absoluteRange = range.shiftRight(ref.element.textRange.startOffset)
     val manager = PsiDocumentManager.getInstance(ref.element.project)
     val doc = manager.getDocument(ref.element.containingFile) ?: return
     manager.doPostponedOperationsAndUnblockDocument(doc)

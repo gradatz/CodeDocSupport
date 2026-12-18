@@ -62,15 +62,14 @@ tasks {
     generateParser {
         sourceFile.set(file("src/main/grammars/JDoc.bnf"))
         targetRootOutputDir.set(file("build/main/gen"))
-        pathToParser.set("/com/grit/ideaplugins/cds/lang/parser/JDocParser.java")
-        pathToPsiRoot.set("/com/grit/ideaplugins/cds/lang/psi")
+        pathToParser.set("/com/grit/ideaplugins/jdoclink/lang/parser/JDocParser.java")
+        pathToPsiRoot.set("/com/grit/ideaplugins/jdoclink/lang/psi")
         purgeOldFiles.set(true)
     }
 
     generateLexer {
         sourceFile.set(file("src/main/grammars/JDoc.flex"))
-        targetOutputDir.set(file("build/main/gen/com/grit/ideaplugins/cds/lang/lexer"))
-        purgeOldFiles.set(true)
+        targetRootOutputDir.set(file("build/main/gen"))
     }
 
     named("compileKotlin") {

@@ -1,5 +1,6 @@
-package com.grit.ideaplugins.cds
+package com.grit.ideaplugins.jdoclink
 
+import com.intellij.openapi.module.Module
 import com.intellij.openapi.module.ModuleUtil
 import com.intellij.openapi.roots.ModuleRootManager
 import com.intellij.openapi.vfs.VfsUtil
@@ -22,11 +23,11 @@ internal class MavenModuleAnalyzer {
         return ""
     }
 
-    private fun findPomCoordinates(module: com.intellij.openapi.module.Module): String? {
+    private fun findPomCoordinates(module: Module): String? {
         return findPomFile(module)?.let { readPomContents(module, it) }
     }
 
-    private fun findPomFile(module: com.intellij.openapi.module.Module): VirtualFile? {
+    private fun findPomFile(module: Module): VirtualFile? {
         for (vf in ModuleRootManager.getInstance(module).contentRoots) {
             val pomFile = VfsUtil.findRelativeFile(vf, "pom.xml")
             if (pomFile != null) return pomFile
@@ -35,7 +36,7 @@ internal class MavenModuleAnalyzer {
     }
 
     /** Read the groupId or parent groupId/artifactId, and the artifactId from the pom */
-    private fun readPomContents(module: com.intellij.openapi.module.Module, pomFile: VirtualFile): String? {
+    private fun readPomContents(module: Module, pomFile: VirtualFile): String? {
         val documentManager = PsiDocumentManager.getInstance(module.project)
         val psiManager = PsiManager.getInstance(module.project)
 

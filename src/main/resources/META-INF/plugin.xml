@@ -18,10 +18,10 @@
     <actions>
         <action
                 id="com.grit.ideaplugins.codedocsupport.CopyJDocLink"
-                class="com.grit.ideaplugins.cds.JDocLinkProvider"
+                class="com.grit.ideaplugins.jdoclink.JDocLinkProvider"
                 text="JDoc Link"
                 description="Copy as JDoc Link"
-                icon="com.grit.ideaplugins.cds.Icons.JDocLinkActionIcon">
+                icon="com.grit.ideaplugins.cds.jdoclink.Icons.JDocLinkActionIcon">
             <add-to-group group-id="CopyReferencePopupGroup"/>
             <add-to-group group-id="Copy.Paste.Special" anchor="before" relative-to-action="EditorPasteSimple"/>
         </action>
@@ -30,24 +30,24 @@
     <extensions defaultExtensionNs="com.intellij">
         <fileType
                 name="JDoc"
-                implementationClass="com.grit.ideaplugins.cds.lang.JDocFileType"
+                implementationClass="com.grit.ideaplugins.jdoclink.lang.JDocFileType"
                 fieldName="INSTANCE"
                 language="JDoc"
                 extensions="jdoc"/>
         <lang.parserDefinition
                 language="JDoc"
-                implementationClass="com.grit.ideaplugins.cds.lang.JDocParserDefinition"/>
+                implementationClass="com.grit.ideaplugins.jdoclink.lang.JDocParserDefinition"/>
         <lang.foldingBuilder
                 language="Markdown"
-                implementationClass="com.grit.ideaplugins.cds.JDocLinkFoldingBuilder"/>
+                implementationClass="com.grit.ideaplugins.jdoclink.JDocLinkFoldingBuilder"/>
 
         <!-- JDocLink syntax highlighting + navigation in Markdown -->
         <annotator
                 language="Markdown"
-                implementationClass="com.grit.ideaplugins.cds.jdoclink.JDocLinkAnnotator"/>
+                implementationClass="com.grit.ideaplugins.jdoclink.JDocLinkAnnotator"/>
         <psi.referenceContributor
                 language="Markdown"
-                implementation="com.grit.ideaplugins.cds.jdoclink.JDocLinkReferenceContributor"/>
-        <referencesSearch implementation="com.grit.ideaplugins.cds.jdoclink.JDocMemberReferencesSearch"/>
+                implementation="com.grit.ideaplugins.jdoclink.JDocLinkReferenceContributor"/>
+        <referencesSearch implementation="com.grit.ideaplugins.jdoclink.JDocMemberReferencesSearch"/>
     </extensions>
 </idea-plugin>

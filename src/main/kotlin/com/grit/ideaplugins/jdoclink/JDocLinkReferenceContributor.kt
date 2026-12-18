@@ -1,10 +1,9 @@
-package com.grit.ideaplugins.cds.jdoclink
+package com.grit.ideaplugins.jdoclink
 
-import com.grit.ideaplugins.cds.MavenModuleAnalyzer
-import com.grit.ideaplugins.cds.lang.JDocLanguage
-import com.grit.ideaplugins.cds.lang.psi.JDocClassSpec
-import com.grit.ideaplugins.cds.lang.psi.JDocMemberSpec
-import com.grit.ideaplugins.cds.lang.psi.JDocModuleSpec
+import com.grit.ideaplugins.jdoclink.lang.JDocLanguage
+import com.grit.ideaplugins.jdoclink.lang.psi.JDocClassSpec
+import com.grit.ideaplugins.jdoclink.lang.psi.JDocMemberSpec
+import com.grit.ideaplugins.jdoclink.lang.psi.JDocModuleSpec
 import com.intellij.openapi.util.TextRange
 import com.intellij.patterns.PlatformPatterns
 import com.intellij.psi.*

@@ -1,18 +1,15 @@
-package com.grit.ideaplugins.cds.jdoclink
+package com.grit.ideaplugins.jdoclink
 
-import com.grit.ideaplugins.cds.lang.lexer.JDocLexerAdapter
-import com.grit.ideaplugins.cds.lang.psi.JDocTypes
-import com.grit.ideaplugins.cds.lang.psi.JDocTypes.*
+import com.grit.ideaplugins.jdoclink.lang.lexer.JDocLexerAdapter
+import com.grit.ideaplugins.jdoclink.lang.psi.JDocTypes.*
 import com.intellij.lang.annotation.AnnotationHolder
 import com.intellij.lang.annotation.Annotator
 import com.intellij.lang.annotation.HighlightSeverity
 import com.intellij.openapi.editor.DefaultLanguageHighlighterColors
 import com.intellij.openapi.editor.colors.CodeInsightColors
 import com.intellij.openapi.util.TextRange
-import com.intellij.polySymbols.PolySymbolNameSegment
 import com.intellij.psi.PsiElement
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownAutoLink
-import org.intellij.plugins.markdown.lang.psi.impl.MarkdownParagraph
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownWrappedAutoLink
 
 private val JDOC_PATTERN = Regex("<jdoc://[^>]+>")

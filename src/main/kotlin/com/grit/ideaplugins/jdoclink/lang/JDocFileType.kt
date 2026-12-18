@@ -1,6 +1,6 @@
-package com.grit.ideaplugins.cds.lang
+package com.grit.ideaplugins.jdoclink.lang
 
-import com.grit.ideaplugins.cds.Icons
+import com.grit.ideaplugins.jdoclink.Icons
 import com.intellij.openapi.fileTypes.LanguageFileType
 import javax.swing.Icon
 

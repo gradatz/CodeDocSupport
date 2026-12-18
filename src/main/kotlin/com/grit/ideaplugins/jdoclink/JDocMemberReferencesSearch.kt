@@ -1,8 +1,9 @@
-package com.grit.ideaplugins.cds.jdoclink
+package com.grit.ideaplugins.jdoclink
 
 import com.intellij.openapi.application.QueryExecutorBase
 import com.intellij.openapi.fileTypes.FileTypeManager
 import com.intellij.openapi.progress.ProgressManager
+import com.intellij.openapi.util.TextRange
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.psi.*
 import com.intellij.psi.search.*
@@ -20,7 +21,7 @@ class JDocMemberReferencesSearch : QueryExecutorBase<PsiReference, ReferencesSea
         if (target !is PsiMethod && target !is PsiField) return
         val name = (target as PsiNamedElement).name ?: return
         val scope = parameters.effectiveSearchScope
-        val seen = mutableSetOf<Pair<PsiElement, com.intellij.openapi.util.TextRange>>()
+        val seen = mutableSetOf<Pair<PsiElement, TextRange>>()
         var stopped = false
 
         fun scan(root: PsiElement) {

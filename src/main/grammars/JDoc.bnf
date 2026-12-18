@@ -1,15 +1,15 @@
 {
-  parserClass="com.grit.ideaplugins.cds.lang.parser.JDocParser"
+  parserClass="com.grit.ideaplugins.jdoclink.lang.parser.JDocParser"
   extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
 
   psiClassPrefix="JDoc"
   psiImplClassPrefix="JDocImpl"
-  psiPackage="com.grit.ideaplugins.cds.lang.psi"
-  psiImplPackage="com.grit.ideaplugins.cds.lang.psi.impl"
+  psiPackage="com.grit.ideaplugins.jdoclink.lang.psi"
+  psiImplPackage="com.grit.ideaplugins.jdoclink.lang.psi.impl"
 
-  elementTypeHolderClass="com.grit.ideaplugins.cds.lang.psi.JDocTypes"
-  elementTypeClass="com.grit.ideaplugins.cds.lang.psi.JDocElementType"
-  tokenTypeClass="com.grit.ideaplugins.cds.lang.psi.JDocTokenType"
+  elementTypeHolderClass="com.grit.ideaplugins.jdoclink.lang.psi.JDocTypes"
+  elementTypeClass="com.grit.ideaplugins.jdoclink.lang.psi.JDocElementType"
+  tokenTypeClass="com.grit.ideaplugins.jdoclink.lang.psi.JDocTokenType"
 
   tokens=[
     SCHEME='jdoc://'

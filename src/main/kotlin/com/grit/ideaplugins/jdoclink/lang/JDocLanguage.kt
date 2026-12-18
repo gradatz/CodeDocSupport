@@ -1,4 +1,4 @@
-package com.grit.ideaplugins.cds.lang
+package com.grit.ideaplugins.jdoclink.lang
 
 import com.intellij.lang.Language
 

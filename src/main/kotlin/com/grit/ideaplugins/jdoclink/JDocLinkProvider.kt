@@ -1,4 +1,4 @@
-package com.grit.ideaplugins.cds
+package com.grit.ideaplugins.jdoclink
 
 import com.intellij.ide.actions.DumbAwareCopyPathProvider
 import com.intellij.openapi.actionSystem.*

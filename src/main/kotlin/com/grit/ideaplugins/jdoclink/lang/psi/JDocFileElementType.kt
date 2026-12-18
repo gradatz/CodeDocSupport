@@ -1,6 +1,6 @@
-package com.grit.ideaplugins.cds.lang.psi
+package com.grit.ideaplugins.jdoclink.lang.psi
 
-import com.grit.ideaplugins.cds.lang.JDocLanguage
+import com.grit.ideaplugins.jdoclink.lang.JDocLanguage
 import com.intellij.psi.tree.IFileElementType
 
 class JDocFileElementType : IFileElementType("JDocFile", JDocLanguage) {

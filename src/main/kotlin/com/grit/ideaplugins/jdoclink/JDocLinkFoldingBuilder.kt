@@ -1,4 +1,4 @@
-package com.grit.ideaplugins.cds
+package com.grit.ideaplugins.jdoclink
 
 import com.intellij.lang.ASTNode
 import com.intellij.lang.folding.CustomFoldingBuilder

@@ -1,8 +1,8 @@
-package com.grit.ideaplugins.cds.lang.lexer;
+package com.grit.ideaplugins.jdoclink.lang.lexer;
 
 import com.intellij.lexer.FlexLexer;
 import com.intellij.psi.tree.IElementType;
-import com.grit.ideaplugins.cds.lang.psi.JDocTypes;
+import com.grit.ideaplugins.jdoclink.lang.psi.JDocTypes;
 import com.intellij.psi.TokenType;
 
 %%

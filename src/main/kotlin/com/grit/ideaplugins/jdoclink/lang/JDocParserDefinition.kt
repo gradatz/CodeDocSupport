@@ -1,10 +1,10 @@
-package com.grit.ideaplugins.cds.lang
+package com.grit.ideaplugins.jdoclink.lang
 
-import com.grit.ideaplugins.cds.lang.lexer.JDocLexerAdapter
-import com.grit.ideaplugins.cds.lang.parser.JDocParser
-import com.grit.ideaplugins.cds.lang.psi.JDocFile
-import com.grit.ideaplugins.cds.lang.psi.JDocFileElementType
-import com.grit.ideaplugins.cds.lang.psi.JDocTypes
+import com.grit.ideaplugins.jdoclink.lang.lexer.JDocLexerAdapter
+import com.grit.ideaplugins.jdoclink.lang.parser.JDocParser
+import com.grit.ideaplugins.jdoclink.lang.psi.JDocFile
+import com.grit.ideaplugins.jdoclink.lang.psi.JDocFileElementType
+import com.grit.ideaplugins.jdoclink.lang.psi.JDocTypes
 import com.intellij.lang.ASTNode
 import com.intellij.lang.ParserDefinition
 import com.intellij.lang.PsiParser

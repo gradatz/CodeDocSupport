@@ -1,20 +1,22 @@
 package com.grit.ideaplugins.jdoclink
 
-import com.grit.ideaplugins.jdoclink.lang.lexer.JDocLexerAdapter
-import com.grit.ideaplugins.jdoclink.lang.psi.JDocTypes.*
+import com.grit.ideaplugins.jdoclink.lang.parseLink
+import com.grit.ideaplugins.jdoclink.lang.psi.*
+import com.intellij.ide.highlighter.JavaHighlightingColors
 import com.intellij.lang.annotation.AnnotationHolder
 import com.intellij.lang.annotation.Annotator
 import com.intellij.lang.annotation.HighlightSeverity
 import com.intellij.openapi.editor.DefaultLanguageHighlighterColors
 import com.intellij.openapi.editor.colors.CodeInsightColors
-import com.intellij.openapi.util.TextRange
+import com.intellij.openapi.editor.colors.TextAttributesKey
 import com.intellij.psi.PsiElement
+import com.intellij.psi.PsiFile
+import com.intellij.psi.util.PsiTreeUtil
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownAutoLink
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownWrappedAutoLink
 
-private val JDOC_PATTERN = Regex("<jdoc://[^>]+>")
 
-/** Applies JDocLink syntax and error highlighting inside Markdown paragraphs. */
+/** Applies JDocLink syntax and error highlighting inside Markdown autolinks. */
 class JDocLinkAnnotator : Annotator {
 
     override fun annotate(element: PsiElement, holder: AnnotationHolder) {
@@ -43,52 +45,26 @@ class JDocLinkAnnotator : Annotator {
 
     /** Annotate links to highlight package/class/member parts */
     private fun annotateReference(element: MarkdownWrappedAutoLink, holder: AnnotationHolder) {
-        // todo umbauen: Parser verwenden
-        val paragraphStart = element.textRange.startOffset
-        val text = element.text
 
-        for (match in JDOC_PATTERN.findAll(text)) {
-            val linkStart = paragraphStart + match.range.first
-            val lexer = JDocLexerAdapter()
-            lexer.start(match.value)
-            var section = Section.MODULE
+        val psiFile = parseLink(element) ?: return
+        val offset = element.textRange.startOffset
 
-            while (lexer.tokenType != null) {
-                val type = lexer.tokenType
-                val attr = when (type) {
-                    SCHEME -> DefaultLanguageHighlighterColors.KEYWORD
-                    LT, GT, SLASH, HASH -> DefaultLanguageHighlighterColors.OPERATION_SIGN
-                    LPAREN, RPAREN -> DefaultLanguageHighlighterColors.PARENTHESES
-                    LBRACKET, RBRACKET -> DefaultLanguageHighlighterColors.BRACKETS
-                    COMMA -> DefaultLanguageHighlighterColors.COMMA
-                    IDENTIFIER, DOT, TILDE, WILDCARD -> when (section) {
-                        Section.MODULE -> DefaultLanguageHighlighterColors.CONSTANT
-                        Section.CLASS -> DefaultLanguageHighlighterColors.CLASS_NAME
-                        Section.MEMBER -> DefaultLanguageHighlighterColors.INSTANCE_METHOD
-                        Section.PARAMETER -> DefaultLanguageHighlighterColors.PARAMETER
-                    }
-
-                    else -> null
-                }
-                if (attr != null && lexer.tokenStart >= 0 && lexer.tokenEnd > lexer.tokenStart &&
-                    lexer.tokenEnd <= match.value.length
-                ) {
-                    holder.newAnnotation(HighlightSeverity.TEXT_ATTRIBUTES, "")
-                        .textAttributes(attr)
-                        .range(TextRange(linkStart + lexer.tokenStart, linkStart + lexer.tokenEnd))
-                        .create()
-                }
-                when (type) {
-                    SCHEME -> section = Section.MODULE
-                    SLASH -> if (section == Section.MODULE) section = Section.CLASS
-                    HASH -> section = Section.MEMBER
-                    LPAREN -> section = Section.PARAMETER
-                    RPAREN -> section = Section.MEMBER
-                }
-                lexer.advance()
-            }
-        }
+        addAnnotation(holder, offset, psiFile, JDocSchemePart::class.java, DefaultLanguageHighlighterColors.KEYWORD)
+        addAnnotation(holder, offset, psiFile, JDocModuleSpec::class.java, DefaultLanguageHighlighterColors.CONSTANT)
+        addAnnotation(holder, offset, psiFile, JDocClassSpec::class.java, JavaHighlightingColors.CLASS_NAME_ATTRIBUTES)
+        addAnnotation(holder, offset, psiFile, JDocMemberName::class.java, JavaHighlightingColors.METHOD_DECLARATION_ATTRIBUTES)
+        addAnnotation(holder, offset, psiFile, JDocParamType::class.java, JavaHighlightingColors.CLASS_NAME_ATTRIBUTES)
     }
 
-    private enum class Section { MODULE, CLASS, MEMBER, PARAMETER }
+    private fun addAnnotation(holder: AnnotationHolder, offset: Int, psiFile: PsiFile, type: Class<out PsiElement>, attr: TextAttributesKey) {
+        PsiTreeUtil
+            .findChildrenOfType(psiFile, type)
+            .forEach {
+                holder.newSilentAnnotation(HighlightSeverity.TEXT_ATTRIBUTES)
+                    .textAttributes(attr)
+                    .range(it.textRange.shiftRight(offset))
+                    .create()
+            }
+    }
+
 }

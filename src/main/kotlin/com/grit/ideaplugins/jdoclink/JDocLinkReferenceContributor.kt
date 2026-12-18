@@ -1,23 +1,20 @@
 package com.grit.ideaplugins.jdoclink
 
-import com.grit.ideaplugins.jdoclink.lang.JDocLanguage
+import com.grit.ideaplugins.jdoclink.lang.parseLink
 import com.grit.ideaplugins.jdoclink.lang.psi.JDocClassSpec
 import com.grit.ideaplugins.jdoclink.lang.psi.JDocMemberSpec
 import com.grit.ideaplugins.jdoclink.lang.psi.JDocModuleSpec
 import com.intellij.openapi.util.TextRange
 import com.intellij.patterns.PlatformPatterns
 import com.intellij.psi.*
-import com.intellij.psi.impl.PsiFileFactoryImpl
 import com.intellij.psi.search.GlobalSearchScope
 import com.intellij.psi.search.PsiShortNamesCache
 import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.psi.util.TypeConversionUtil
-import com.intellij.testFramework.LightVirtualFile
 import com.intellij.util.ProcessingContext
 import org.intellij.plugins.markdown.lang.MarkdownElementTypes
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownAutoLink
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownWrappedAutoLink
-import java.nio.charset.StandardCharsets.UTF_8
 import kotlin.jvm.java
 
 /**
@@ -49,14 +46,11 @@ private class JDocLinkReferenceProvider : PsiReferenceProvider() {
         // make sure we are not inside a fraction of the full link:
         if (!element.text.startsWith("jdoc://")) return PsiReference.EMPTY_ARRAY
 
-        return parseLinkText(wrapper, element).toTypedArray()
+        return processLinkText(wrapper, element).toTypedArray()
     }
 
-    private fun parseLinkText(wrapper: PsiElement, element: PsiElement): List<PsiReference> {
-        val virtualFile = LightVirtualFile("_", JDocLanguage, wrapper.text)
-        virtualFile.charset = UTF_8
-        val fileFactory = PsiFileFactoryImpl(PsiManager.getInstance(wrapper.project))
-        val psiFile = fileFactory.trySetupPsiForFile(virtualFile, JDocLanguage, false, false) ?: return listOf()
+    private fun processLinkText(wrapper: PsiElement, element: PsiElement): List<PsiReference> {
+        val psiFile = parseLink(wrapper) ?: return listOf()
 
         val refs = mutableListOf<PsiReference>()
         val moduleSpec = PsiTreeUtil.findChildOfType(psiFile, JDocModuleSpec::class.java)
@@ -71,6 +65,7 @@ private class JDocLinkReferenceProvider : PsiReferenceProvider() {
 
         return refs
     }
+
 
     /** TextRange must denote the simple name of the class only; otherwise in-place renaming would remove the package prefix */
     private fun textRangeOfClass(classSpec: JDocClassSpec, element: PsiElement): TextRange {

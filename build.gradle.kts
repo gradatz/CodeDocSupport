@@ -24,7 +24,6 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     intellijPlatform {
         intellijIdea("2026.2")
-        testFramework(TestFrameworkType.Bundled)
         testFramework(TestFrameworkType.Platform)
         bundledPlugin("com.intellij.java")
         bundledPlugin("org.jetbrains.kotlin")
@@ -35,12 +34,13 @@ dependencies {
 intellijPlatform {
     pluginConfiguration {
         ideaVersion {
-            sinceBuild = "233"
+            sinceBuild = "261"
         }
 
         changeNotes = """
-      Supports cross-module links, and links to methods as well. 
-      Added Folding Support for links in markdown files. 
+      New link format with inspection and quickfix to auto-convert from the legacy format.
+      The new format offers full support for cross-referencing and refactoring of links.
+      Highlight invalid links.
     """.trimIndent()
     }
 }

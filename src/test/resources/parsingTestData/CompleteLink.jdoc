@@ -1,1 +1,1 @@
-<jdoc://[org.example.core]/com.example.service.UserService#findUser(java.lang.String,int)>
+<jdoc://org.example/parent/core/com.example.service.UserService#findUser(java.lang.String,int)>

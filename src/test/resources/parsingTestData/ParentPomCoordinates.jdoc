@@ -1,1 +1,1 @@
-<jdoc://[parentGroupId[~parentArtifactId].artifactId]/com.example.Foo#bar()>
+<jdoc://parentGroupId/parentArtifactId/artifactId/com.example.Foo#bar()>

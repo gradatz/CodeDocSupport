@@ -7,9 +7,10 @@ This link can easily get embedded into Markdown documentation.
 
 ## How to install
 
-Download the plugin from JetBrains' Marketplace.
+Download the plugin from [JetBrains' Marketplace](https://plugins.jetbrains.com/plugin/28467-codedocsupport) or select it for installation
+directly in IntelliJ:
 
-1. In IntelliJ, open the "Settings -> Plugins" page
+1. Open the "Settings -> Plugins" page
 2. On the "Marketplace" tab, search for "CodeDocSupport" and install it.
 
 ## How to use

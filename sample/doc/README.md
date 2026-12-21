@@ -33,3 +33,8 @@ Link patterns inside code fences are ignored:
 
 Method-Ref without brackets:
 <jdoc://com.grit.ideaplugins/jdoclink-sample/com.grit.ideaplugins.jdoclink.sample.SampleClass#init>
+
+
+Legacy Short Form (no groupId, only artifactId as first path segment):
+<jdoc://jdoclink-sample/com.grit.ideaplugins.jdoclink.sample.SampleClass>
+

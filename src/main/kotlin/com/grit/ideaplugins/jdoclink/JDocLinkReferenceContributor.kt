@@ -15,6 +15,7 @@ import com.intellij.util.ProcessingContext
 import org.intellij.plugins.markdown.lang.MarkdownElementTypes
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownAutoLink
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownWrappedAutoLink
+import org.jetbrains.kotlin.idea.base.util.module
 import kotlin.jvm.java
 
 /**
@@ -205,10 +206,17 @@ private fun findClasses(moduleSpec: JDocModuleSpec?, classSpec: JDocClassSpec): 
         PsiShortNamesCache.getInstance(project).getClassesByName(className, scope).toList()
 
 
-    return if (moduleSpec == null) candidates else {
-        val moduleId = moduleSpec.text
-        val analyzer = MavenModuleAnalyzer()
-        candidates.filter { analyzer.findMavenModulePath(it) == moduleId }
+    return when (moduleSpec) {
+        null -> candidates
+        else -> {
+            val moduleId = moduleSpec.text
+            val analyzer = MavenModuleAnalyzer()
+
+            when {
+                !moduleId.contains('/') -> candidates.filter { it.module?.name == moduleId }
+                else -> candidates.filter { analyzer.findMavenModulePath(it) == moduleId }
+            }
+        }
     }
 }
 

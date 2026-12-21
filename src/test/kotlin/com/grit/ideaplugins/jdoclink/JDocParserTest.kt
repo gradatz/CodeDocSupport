@@ -16,4 +16,5 @@ class JDocParserTest : ParsingTestCase("", "jdoc", JDocParserDefinition()) {
     fun testWildcardModule() = doTest(true)
     fun testMalformedLink() = doTest(true)
     fun testDirectModulePomCoordinates() = doTest(true)
+    fun testArtifactIdOnlyReference() = doTest(true)
 }

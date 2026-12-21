@@ -32,7 +32,7 @@
 jdocFile ::= link_item*
 link_item ::= [LT] scheme_part (module_spec SLASH)? class_spec [HASH member_spec] [GT]
 scheme_part ::= SCHEME
-module_spec ::= module_group SLASH (&(IDENTIFIER SLASH IDENTIFIER SLASH) parent_artifact SLASH)? IDENTIFIER
+module_spec ::= (&(module_group SLASH IDENTIFIER SLASH) module_group SLASH (&(IDENTIFIER SLASH IDENTIFIER SLASH) parent_artifact SLASH)?)? IDENTIFIER
 module_group ::= (IDENTIFIER) (DOT IDENTIFIER)*
 parent_artifact ::= (IDENTIFIER)
 class_spec ::= IDENTIFIER (DOT IDENTIFIER)*

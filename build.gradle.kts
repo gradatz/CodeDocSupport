@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.grit.ideaplugins"
-version = "2.1.0"
+version = "2.1.1"
 
 repositories {
     mavenCentral()
@@ -41,6 +41,7 @@ intellijPlatform {
       New link format with inspection and quickfix to auto-convert from the legacy format.
       The new format offers full support for cross-referencing and refactoring of links.
       Highlight invalid links.
+      Add support for local links (with only an artifactId).
     """.trimIndent()
     }
 }

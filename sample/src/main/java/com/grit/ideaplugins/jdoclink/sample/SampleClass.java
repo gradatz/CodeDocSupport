@@ -3,7 +3,7 @@ package com.grit.ideaplugins.jdoclink.sample;
 import java.util.Map;
 
 
-public class SampleClass {
+public class SampleClass<CS extends CharSequence> {
 
     public static SampleClass SINGLETON = new SampleClass("sample");
 
@@ -27,4 +27,6 @@ public class SampleClass {
 
 
     public void takeArrayArgument(Integer[] integers) {}
+
+    public void takeGenericArgument(CS genericArgument) {}
 }

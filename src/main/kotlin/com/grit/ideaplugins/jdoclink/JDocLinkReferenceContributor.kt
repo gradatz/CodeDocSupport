@@ -10,13 +10,11 @@ import com.intellij.psi.*
 import com.intellij.psi.search.GlobalSearchScope
 import com.intellij.psi.search.PsiShortNamesCache
 import com.intellij.psi.util.PsiTreeUtil
-import com.intellij.psi.util.TypeConversionUtil
 import com.intellij.util.ProcessingContext
 import org.intellij.plugins.markdown.lang.MarkdownElementTypes
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownAutoLink
 import org.intellij.plugins.markdown.lang.psi.impl.MarkdownWrappedAutoLink
 import org.jetbrains.kotlin.idea.base.util.module
-import kotlin.jvm.java
 
 /**
  * Contributes references from jdoc links in Markdown to their Java targets.
@@ -171,7 +169,7 @@ class JDocMemberReference(
         return methods.filter { candidate ->
             val candidateParams = candidate.parameterList.parameters
             candidateParams.size == params.size && candidateParams.indices.all { i ->
-                TypeConversionUtil.erasure(candidateParams[i].type).canonicalText == params[i]
+                cutTypeParameters(candidateParams[i].type.canonicalText) == params[i]
             }
         }
     }

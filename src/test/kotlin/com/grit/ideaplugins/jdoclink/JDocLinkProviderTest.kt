@@ -45,7 +45,23 @@ class JDocLinkProviderTest : BasePlatformTestCase() {
         """.trimIndent()) as PsiJavaFile
 
         assertEquals(
-            "<jdoc:///example.Target#combine(example.Container,example.Bound,example.Container[],int[][],example.Bound...)>",
+            "<jdoc:///example.Target#combine(example.Container,T,example.Container[],int[][],example.Bound...)>",
+            links(file.classes.last().methods.single())
+        )
+    }
+
+    fun testGenericParameter() {
+        val file = myFixture.addFileToProject(
+            "example/Target.java", """
+            package example;
+            public class SampleClass<CS extends CharSequence> {            
+                public void takeGenericArgument(CS genericArgument) {}
+            }
+        """.trimIndent()
+        ) as PsiJavaFile
+
+        assertEquals(
+            "<jdoc:///example.SampleClass#takeGenericArgument(CS)>",
             links(file.classes.last().methods.single())
         )
     }

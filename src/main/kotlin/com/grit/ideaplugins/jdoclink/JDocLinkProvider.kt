@@ -1,17 +1,15 @@
 package com.grit.ideaplugins.jdoclink
 
 import com.intellij.ide.actions.DumbAwareCopyPathProvider
-import com.intellij.openapi.actionSystem.*
+import com.intellij.openapi.actionSystem.AnActionEvent
+import com.intellij.openapi.actionSystem.CommonDataKeys
+import com.intellij.openapi.actionSystem.DataContext
+import com.intellij.openapi.actionSystem.DataKey
 import com.intellij.openapi.actionSystem.impl.SimpleDataContext
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.project.Project
-import com.intellij.psi.PsiClass
-import com.intellij.psi.PsiElement
-import com.intellij.psi.PsiField
-import com.intellij.psi.PsiJavaFile
-import com.intellij.psi.PsiMethod
+import com.intellij.psi.*
 import com.intellij.psi.util.PsiTreeUtil
-import com.intellij.psi.util.TypeConversionUtil
 
 /** Will be used for showing a shorter preview of the link in the "Edit -> Copy Path/Reference" popup menu ONLY */
 private val SHORT_NAME: DataKey<Boolean> = DataKey.create("JDocLinkProvider.shortName")
@@ -84,7 +82,7 @@ class JDocLinkProvider : DumbAwareCopyPathProvider() {
             val pl = m.parameterList
 
             for (i in 0 until pl.parametersCount) {
-                params.add(TypeConversionUtil.erasure(pl.getParameter(i)!!.type).canonicalText)
+                params.add(cutTypeParameters(pl.getParameter(i)!!.type.canonicalText))
             }
 
             "${clzName}#${methodName}(${params.joinToString(",")})"
@@ -94,3 +92,11 @@ class JDocLinkProvider : DumbAwareCopyPathProvider() {
     private fun className(element: PsiClass, shortName: Boolean): String? = if (shortName) element.name  else element.qualifiedName
 
 }
+
+/** Remove type arguments from a parameter. Leaves types as direct parameters intact. */
+fun cutTypeParameters(canonicalText: String): String {
+    val start = canonicalText.indexOf('<')
+    val end = canonicalText.indexOf('>')
+    return if (start in 0..end) canonicalText.removeRange(start, end+1) else canonicalText
+}
+

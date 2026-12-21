@@ -25,6 +25,21 @@ class JDocMemberReferencesSearchTest : BasePlatformTestCase() {
         val references = MethodReferencesSearch.search(method, GlobalSearchScope.projectScope(project), true).findAll()
         assertTrue(references.any { it.element.containingFile == markdown })
     }
+
+    fun testMethodWithTypedParameterReferencesSearch() {
+        val javaFile = myFixture.addFileToProject("example/SampleClass.java",
+            """
+                package example; 
+                public class SampleClass<CS extends CharSequence> {            
+                    public void takeGenericArgument(CS genericArgument) {}
+                }
+            """) as PsiJavaFile
+        val method = javaFile.classes.single().findMethodsByName("takeGenericArgument", false).single()
+        val markdown = myFixture.addFileToProject("doc.md", "<jdoc://example.SampleClass#takeGenericArgument(CS)>")
+        val references = MethodReferencesSearch.search(method, GlobalSearchScope.projectScope(project), true).findAll()
+        assertTrue(references.any { it.element.containingFile == markdown })
+    }
+
     fun testFindUsagesForMethod() {
         myFixture.addFileToProject("example/Foo.java", "package example; public class Foo { public void r<caret>un() {} }")
         val markdown = myFixture.addFileToProject("doc.md", "<jdoc://example.Foo#run()>")

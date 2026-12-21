@@ -17,7 +17,7 @@ private const val IDENTIFIER = "[\\p{L}\\p{N}_$][\\p{L}\\p{N}_$-]*"
 private const val QUALIFIED = "$IDENTIFIER(?:\\.$IDENTIFIER)*"
 private const val PARAMETER = "$QUALIFIED(?:\\[\\]|\\.\\.\\.)*"
 private val LEGACY_LINK = Regex(
-    "<jdoc://\\[($QUALIFIED)\\[<($IDENTIFIER)]\\.($IDENTIFIER)]/" +
+    "<jdoc://\\[($QUALIFIED)\\[~($IDENTIFIER)]\\.($IDENTIFIER)]/" +
         "$QUALIFIED(?:#$IDENTIFIER(?:\\((?:$PARAMETER(?:,$PARAMETER)*)?\\))?)?>"
 )
 

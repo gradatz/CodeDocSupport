@@ -1,6 +1,6 @@
 # CodeDocSupport
 
-Legacy Format: <jdoc://[at.compass[<fbgb].fbgb-webapp]/at.compass.fbgb.interceptor.easy.EasyServiceStatusInterceptorXXX> 
+Legacy Format: <jdoc://[at.compass[~fbgb].fbgb-webapp]/at.compass.fbgb.interceptor.easy.EasyServiceStatusInterceptorXXX> 
 Does not offer highlighting, cross-referencing or refactoring support. 
 
 
